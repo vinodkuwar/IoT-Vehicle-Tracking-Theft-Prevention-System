@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vehicle Tracking Demo</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <p class="eyebrow">ESP32 demonstration</p>
+        <h1>Vehicle Tracking &amp; Theft Prevention</h1>
+      </div>
+      <div class="connection">
+        <span id="connectionDot" class="dot"></span>
+        <span id="connectionText">Connecting...</span>
+      </div>
+    </header>
+
+    <section class="grid">
+      <article class="card map-card">
+        <div id="map"></div>
+      </article>
+
+      <aside class="card status-card">
+        <p class="label">Vehicle state</p>
+        <h2 id="vehicleState">Unknown</h2>
+        <dl>
+          <div><dt>Vehicle ID</dt><dd>demo-001</dd></div>
+          <div><dt>Latitude</dt><dd id="latitude">--</dd></div>
+          <div><dt>Longitude</dt><dd id="longitude">--</dd></div>
+          <div><dt>Speed</dt><dd id="speed">--</dd></div>
+          <div><dt>Battery</dt><dd id="battery">--</dd></div>
+          <div><dt>Geofence</dt><dd id="geofence">--</dd></div>
+        </dl>
+        <div class="controls">
+          <button id="lockButton" class="primary" type="button">Lock vehicle</button>
+          <button id="unlockButton" type="button">Unlock vehicle</button>
+          <button id="theftButton" class="danger" type="button">Simulate theft</button>
+          <button id="clearButton" type="button">Clear alert</button>
+        </div>
+      </aside>
+
+      <article class="card alerts-card">
+        <div class="card-heading">
+          <h2>Alert history</h2>
+          <button id="clearHistoryButton" type="button">Clear history</button>
+        </div>
+        <div id="alerts" class="alerts"></div>
+      </article>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/mqtt@5.10.3/dist/mqtt.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

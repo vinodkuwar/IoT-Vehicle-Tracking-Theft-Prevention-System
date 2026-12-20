@@ -1,0 +1,21 @@
+.pio/
+.platformio/
+.platformio-data/
+.tmp/
+build/
+*.bin
+*.elf
+.env
+.env.*
+*.pem
+*.key
+*.pyc
+__pycache__/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Screenshots are project assets and must be tracked
+!dashboard/
+!dashboard/images/
+!dashboard/images/**
